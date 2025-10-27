@@ -1,13 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Net;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CameraScript : MonoBehaviour
 {
     //Variables
     Transform pivot;
-    
+
     private float mouse_x;
     private float mouse_y;
 
@@ -18,18 +19,6 @@ public class CameraScript : MonoBehaviour
     private float max_zoom;
     private float min_zoom;
 
-
-    void CameraMovement()
-    {
-        if (Input.GetAxis("Horizontal") != 0 || Input.GetAxis("Vertical") != 0)
-        {
-            pivot.position += Input.GetAxis("Horizontal") * new Vector3(transform.right.x, 0f, transform.right.z) * mouse_sensitivity * Time.deltaTime;
-
-            pivot.position += Input.GetAxis("Vertical") * new Vector3(transform.forward.x, 0f, transform.forward.z) * mouse_sensitivity * Time.deltaTime;
-        }
-
-        // Ran out of time to implement collisions
-    }
 
     void CameraRotation()
     {
@@ -94,9 +83,10 @@ public class CameraScript : MonoBehaviour
 
     void Update()
     {
-
-        CameraMovement();
         CameraRotation();
         CameraZoom();
     }
+
+
+
 }
