@@ -15,9 +15,13 @@ public class CameraScript : MonoBehaviour
     [SerializeField] protected float mouse_sensitivity;
     [SerializeField] protected float move_speed;
 
-    private float zoom;
+    [HideInInspector] public float zoom;
     private float max_zoom;
     private float min_zoom;
+
+    //Broadcasts
+    public delegate void CollisionPosition();
+    public event CollisionPosition update_collision_position;
 
 
     void CameraRotation()
@@ -47,6 +51,11 @@ public class CameraScript : MonoBehaviour
             zoom = Mathf.Clamp(zoom, min_zoom, max_zoom);
 
             transform.position = pivot.position + (transform.forward * zoom);
+            if (update_collision_position != null)
+            {
+                update_collision_position();
+            }
+            
 
 
             // Clipping Planes have to be adjused as camera gets closer to objects.
